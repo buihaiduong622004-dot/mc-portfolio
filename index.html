@@ -51,9 +51,12 @@ function pics(q,a){$(q).replaceChildren(...a.map(l=>{const[t,src]=split(l),d=el(
 function videos(list){const all=list.map(l=>{const[t,u='',g]=l.split('|').map(x=>x.trim());return{t,u,g:g||'Sự kiện'}}),cats=[...new Set(all.map(v=>v.g))];
 const open=g=>{$('#tabs').replaceChildren(...cats.map(c=>{const k=el('button',c);k.style.cssText='margin:0 .6rem 1rem 0'+(c==g?'':';background:var(--deep);color:var(--ink)');k.setAttribute('aria-pressed',c==g);k.onclick=()=>open(c);return k}));
 $('#vids').replaceChildren(...all.filter(v=>v.g==g).map(v=>{const card=el('div'),id=(v.u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];card.style.cssText='background:var(--deep);padding:.8rem;border-radius:1rem';
-if(id){const f=el('iframe');f.src='https://www.youtube.com/embed/'+id;f.title=v.t;f.allowFullscreen=true;f.style.cssText='width:100%;aspect-ratio:16/9;border:0;border-radius:.6rem';card.append(f)}
-const h=el('h3',v.t);h.style.color='var(--gold)';card.append(h);
-if(!id&&/^https?:\/\//i.test(v.u)){const a=el('a','Xem video');a.href=v.u;a.target='_blank';a.rel='noopener';card.append(a)}return card}))};
+const href=id?'https://www.youtube.com/watch?v='+id:/^https?:\/\//i.test(v.u)?v.u:'',box=el(href?'a':'div');
+if(href){box.href=href;box.target='_blank';box.rel='noopener';box.style.cssText='display:block;text-decoration:none'}
+if(id){const w=el('div'),m=el('img'),p=el('span','▶');w.style.cssText='position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:.6rem';m.src='https://img.youtube.com/vi/'+id+'/hqdefault.jpg';m.alt='';m.style.cssText='width:100%;height:100%;object-fit:cover';
+p.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#e00;color:#fff;border-radius:.7rem;padding:.3rem 1.4rem';w.append(m,p);box.append(w)}
+const h=el('h3',v.t);h.style.color='var(--gold)';box.append(h);card.append(box);
+return card}))};
 if(cats.length)open(cats[0])}
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
 $('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag+p').textContent=c.intro;

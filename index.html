@@ -35,7 +35,9 @@ section{transition:opacity 1.4s ease-out,transform 1.4s ease-out,filter 1.6s eas
 #bar{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + .8rem);display:flex;justify-content:center;gap:.4rem;flex-wrap:wrap}#bar button{padding:.5rem 1rem;opacity:.85}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 nav{margin:0;padding:1rem;gap:.4rem 2rem;background:var(--deep);border-block:1px solid #fff2;text-transform:uppercase}nav a{color:var(--ink);text-decoration:none;font-weight:700}nav a:hover,nav a:focus-visible{color:var(--gold)}
+body{transition:opacity .6s}html{background:#2b030a}.loading body{opacity:0}
 </style>
+<script>const ready=()=>document.documentElement.classList.remove('loading');document.documentElement.classList.add('loading');setTimeout(ready,6000)</script>
 </head>
 <body>
 <div id="light"></div>
@@ -99,7 +101,12 @@ fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const h=docu
 if(id)d.append(make('iframe',{src:'https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+'&controls=0&playsinline=1',allow:'autoplay',title:'Video nền',tabIndex:-1}));
 else if(/\.(mp4|webm|mov)($|\?)/i.test(u))d.append(make('video',{src:u,muted:true,loop:true,autoplay:!calm,playsInline:true}));
 else d.style.backgroundImage='url("'+encodeURI(u)+'")';h.append(d);return d});
-if(!a.length)return;let i=0;a[0].classList.add('on');if(a.length>1&&!calm)setInterval(()=>{a[i].classList.remove('on');i=(i+1)%a.length;a[i].classList.add('on')},5000)}).catch(()=>{})})();
+if(!a.length)return ready();let i=0;a[0].classList.add('on');
+const m=a[0].firstElementChild,bg=a[0].style.backgroundImage;
+if(m)m.addEventListener(m.tagName=='VIDEO'?'loadeddata':'load',ready,{once:true});
+if(m)m.addEventListener('error',ready,{once:true});
+else{const t=new Image();t.onload=t.onerror=ready;t.src=bg.slice(5,-2)}
+if(a.length>1&&!calm)setInterval(()=>{a[i].classList.remove('on');i=(i+1)%a.length;a[i].classList.add('on')},5000)}).catch(ready)})();
 </script>
 </body>
 </html>

@@ -1,1 +1,32 @@
-{"name":"MC Tên Bạn","slogan":"Duyên dáng trên sân khấu, chủ động trong mọi tình huống","intro":"Đoạn giới thiệu ngắn về bạn.","show":["Ảnh khai trương","Ảnh workshop","Ảnh year end party"],"tv":["Ảnh chương trình 1","Ảnh chương trình 2"],"videos":["Video 1: dẫn đại nhạc hội","Video 2: dẫn workshop"],"work":["Giảng dạy MC nhí","Mentor cuộc thi","Lồng tiếng","VJ"],"partners":["Logo đối tác 1","Logo đối tác 2"],"contact":["Điện thoại: (số của bạn)","Email: (email của bạn)"]}
+{
+ "name": "MC Bùi Hải Dương",
+ "slogan": "Duyên dáng trên sân khấu, chủ động trong mọi tình huống",
+ "intro": "Đoạn giới thiệu ngắn về bạn.",
+ "show": [
+  "Ảnh khai trương",
+  "Ảnh workshop",
+  "Ảnh year end party"
+ ],
+ "tv": [
+  "Ảnh chương trình 1",
+  "Ảnh chương trình 2"
+ ],
+ "videos": [
+  "Video 1: dẫn đại nhạc hội",
+  "Video 2: dẫn workshop"
+ ],
+ "work": [
+  "Giảng dạy MC nhí",
+  "Mentor cuộc thi",
+  "Lồng tiếng",
+  "VJ"
+ ],
+ "partners": [
+  "Logo đối tác 1",
+  "Logo đối tác 2"
+ ],
+ "contact": [
+  "Điện thoại: (số của bạn)",
+  "Email: (email của bạn)"
+ ]
+}

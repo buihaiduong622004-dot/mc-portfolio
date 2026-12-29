@@ -15,7 +15,7 @@ const web=location.hostname.endsWith('.github.io'),owner=web?location.hostname.s
 const API='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,el=(t,p={})=>Object.assign(document.createElement(t),p);
 const T={name:'Tên MC',slogan:'Câu slogan',intro:'Giới thiệu'};
-const L={show:['1. Sự kiện','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],work:['4. Kinh nghiệm','multi'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
+const L={bgs:['Ảnh nền đầu trang (tự chuyển)','pic'],show:['1. Sự kiện','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],work:['4. Kinh nghiệm','multi'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
 let sha;
 const box=t=>{const f=el('fieldset');f.append(el('legend',{textContent:t}));$('fields').append(f);return f};
 const top_=box('Thông tin chung');
@@ -46,7 +46,7 @@ const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,cache:'no-store',header
 const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)};
 $('load').onclick=async()=>{try{say('Đang tải...');const f=await gh('content.json');sha=f.sha;
 const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),x=>x.charCodeAt(0))));
-for(const k in T)$(k).value=c[k];for(const k in L)$(k).replaceChildren(...c[k].map(x=>row(k,x)));for(const k in C)$('c_'+k).value=(c.colors||{})[k]||C[k][1];$('form').hidden=false;say('')}catch(e){say(e.message)}};
+for(const k in T)$(k).value=c[k];for(const k in L)$(k).replaceChildren(...(c[k]||[]).map(x=>row(k,x)));for(const k in C)$('c_'+k).value=(c.colors||{})[k]||C[k][1];$('form').hidden=false;say('')}catch(e){say(e.message)}};
 $('save').onclick=async()=>{try{say('Đang lưu...');const c={};for(const k in T)c[k]=$(k).value.trim();
 for(const k in L)c[k]=[...$(k).children].map(r=>{const a=r.querySelector('.a').value.trim(),v=[...r.querySelectorAll('.b')].map(b=>b.value.trim()).filter(x=>x);const u=r.querySelector('.u');if(u){const t=u.value.trim();return a||t?[a,t,r.querySelector('.g').value.trim()].join(' | '):''}return[a,...v].join(v.length?' | ':'')}).filter(x=>x);
 c.colors={};for(const k in C)c.colors[k]=$('c_'+k).value;

@@ -27,6 +27,11 @@ h2{font-size:2.2rem;margin-bottom:1.5rem;color:var(--gold)}
 .ctl{display:flex;justify-content:space-between;margin-top:1rem}
 button{font:500 1rem "Be Vietnam Pro",sans-serif;background:var(--gold);color:var(--deep);border:0;padding:.6rem 1.6rem;border-radius:2rem;cursor:pointer}
 li{list-style:none;padding:.6rem 0;border-bottom:1px dotted #f0bd5566}
+header{position:relative;isolation:isolate}.slide{position:absolute;inset:0;z-index:-1;background:center/cover;opacity:0;transition:opacity 1.5s}.slide.on{opacity:1}.slide::after{content:"";position:absolute;inset:0;background:rgba(20,0,5,.6)}
+.grid>*{transition:transform .25s,box-shadow .25s}.grid>*:hover{transform:translateY(-6px);box-shadow:0 10px 24px #0008}
+section.wait{opacity:0;transform:translateY(40px)}section{transition:opacity .8s,transform .8s}
+.ph img{cursor:zoom-in}dialog{margin:auto;max-width:94vw;background:var(--deep);color:var(--ink);border:1px solid var(--gold);border-radius:1rem;padding:1rem;text-align:center}dialog::backdrop{background:#000d}dialog img{max-width:100%;max-height:70vh;display:block;margin:0 auto .5rem}dialog button{margin:.3rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -64,6 +69,19 @@ pics('#show .grid',c.show);pics('#tv .grid',c.tv);pics('#partners .grid',c.partn
 $('#work ul').replaceChildren(...c.work.map(x=>{const[t,...u]=x.split('|').map(v=>v.trim()),li=el('li',t);u.forEach((v,n)=>{let h;try{h=new URL(/^www\./i.test(v)?'https://'+v:v,location.href)}catch(e){return}if(!/^(https?|file):$/.test(h.protocol))return;const a=el('a',(/^\d+\.\w+$/.test(v)?'File ':'Link ')+(n+1));a.href=h.href;a.target='_blank';a.rel='noopener';a.style.marginLeft='.8rem';li.append(a)});return li}));
 const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
 videos(c.videos);const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
+</script>
+<dialog id="zoom" aria-label="Xem ảnh"><img alt=""><p></p><button data-d="-1">Trước</button><button data-d="1">Sau</button><button data-d="0">Đóng</button></dialog>
+<script>
+(()=>{const z=document.getElementById('zoom');let set=[],n=0;
+const view=()=>{z.querySelector('img').src=set[n].src;z.querySelector('img').alt=z.querySelector('p').textContent=set[n].alt};
+addEventListener('click',e=>{const m=e.target.closest('.ph img');if(!m)return;set=[...m.closest('.grid').querySelectorAll('img')];n=set.indexOf(m);view();z.showModal()});
+const move=d=>{n=(n+d+set.length)%set.length;view()};
+z.onclick=e=>{const d=e.target.dataset.d;if(e.target==z||d=='0')z.close();else if(d)move(+d)};
+z.onkeydown=e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm&&'IntersectionObserver' in window){const o=new IntersectionObserver(a=>a.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('wait');o.unobserve(x.target)}}));document.querySelectorAll('section').forEach(x=>{x.classList.add('wait');o.observe(x)})}
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const h=document.querySelector('header'),a=(c.bgs||[]).map(l=>(l.split('|')[1]||'').trim()).filter(Boolean).map(u=>{const d=document.createElement('div');d.className='slide';d.style.backgroundImage='url("'+encodeURI(u)+'")';h.append(d);return d});
+if(!a.length)return;let i=0;a[0].classList.add('on');if(a.length>1&&!calm)setInterval(()=>{a[i].classList.remove('on');i=(i+1)%a.length;a[i].classList.add('on')},5000)}).catch(()=>{})})();
 </script>
 </body>
 </html>

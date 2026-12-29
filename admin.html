@@ -11,7 +11,8 @@
 </div>
 <p id="msg" role="status"></p>
 <script>
-const API='https://api.github.com/repos/buihaiduong622004-dot/mc-portfolio/contents/';
+const web=location.hostname.endsWith('.github.io'),owner=web?location.hostname.split('.')[0]:'buihaiduong622004-dot',repo=web&&location.pathname.split('/')[1]||'mc-portfolio';
+const API='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,el=(t,p={})=>Object.assign(document.createElement(t),p);
 const T={name:'Tên MC',slogan:'Câu slogan',intro:'Giới thiệu'};
 const L={show:['1. Sự kiện','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],work:['4. Kinh nghiệm','multi'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
@@ -37,14 +38,17 @@ await gh(n,{method:'PUT',body:JSON.stringify({message:'Thêm ảnh',content:b64(
 r.append(f,img)}}
 const d=el('button',{type:'button',textContent:'Xoá mục này'});d.onclick=()=>r.remove();r.append(d);return r}
 const up=async x=>{const n=Date.now()+'.'+x.name.split('.').pop().toLowerCase();await gh(n,{method:'PUT',body:JSON.stringify({message:'Thêm file',content:b64(new Uint8Array(await x.arrayBuffer()))})});return n};
-const SITE='https://buihaiduong622004-dot.github.io/mc-portfolio/';
+const SITE='https://'+owner+'.github.io/'+repo+'/';
+const C={bg:['Màu nền','#4a0712'],gold:['Màu nhấn (tiêu đề, nút)','#f0bd55'],ink:['Màu chữ','#fbeedc']};
+const colors=box('Màu sắc');for(const k in C){const l=el('label',{textContent:C[k][0]});l.append(el('input',{type:'color',id:'c_'+k,value:C[k][1],style:'height:2.5rem'}));colors.append(l)}
 for(const k in L){const f=box(L[k][0]),list=el('div',{id:k}),add=el('button',{type:'button',textContent:'+ Thêm mục'});add.onclick=()=>list.append(row(k));f.append(list,add)}
 const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('Lỗi '+r.status+(r.status==401?': sai hoặc hết hạn token':r.status==403||r.status==404?': token chưa đủ quyền hoặc thiếu file':''));return r.json()};
 const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)};
 $('load').onclick=async()=>{try{say('Đang tải...');const f=await gh('content.json');sha=f.sha;
 const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),x=>x.charCodeAt(0))));
-for(const k in T)$(k).value=c[k];for(const k in L)$(k).replaceChildren(...c[k].map(x=>row(k,x)));$('form').hidden=false;say('')}catch(e){say(e.message)}};
+for(const k in T)$(k).value=c[k];for(const k in L)$(k).replaceChildren(...c[k].map(x=>row(k,x)));for(const k in C)$('c_'+k).value=(c.colors||{})[k]||C[k][1];$('form').hidden=false;say('')}catch(e){say(e.message)}};
 $('save').onclick=async()=>{try{say('Đang lưu...');const c={};for(const k in T)c[k]=$(k).value.trim();
 for(const k in L)c[k]=[...$(k).children].map(r=>{const a=r.querySelector('.a').value.trim(),v=[...r.querySelectorAll('.b')].map(b=>b.value.trim()).filter(x=>x);const u=r.querySelector('.u');if(u){const t=u.value.trim();return a||t?[a,t,r.querySelector('.g').value.trim()].join(' | '):''}return[a,...v].join(v.length?' | ':'')}).filter(x=>x);
+c.colors={};for(const k in C)c.colors[k]=$('c_'+k).value;
 const r=await gh('content.json',{method:'PUT',body:JSON.stringify({message:'Cập nhật nội dung',sha,content:b64(new TextEncoder().encode(JSON.stringify(c,null,1)))})});sha=r.content.sha;say('Đã lưu. Đợi 1-2 phút rồi tải lại trang chính.')}catch(e){say(e.message)}};
 </script></body></html>

@@ -11,7 +11,7 @@
 *{box-sizing:inherit;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{background:var(--bg);color:var(--ink);font:300 1.05rem/1.7 "Be Vietnam Pro",sans-serif}
-#light{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(360px at var(--x,50%) var(--y,25%),rgba(240,189,85,.2),transparent 70%)}
+#light{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(360px at var(--x,50%) var(--y,25%),color-mix(in srgb,var(--gold) 20%,transparent),transparent 70%)}
 header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;background:repeating-linear-gradient(90deg,var(--deep) 0,var(--bg) 45px,var(--deep) 90px)}
 h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.25}
 h1{font-size:clamp(3rem,13vw,8rem);color:var(--gold)}
@@ -22,7 +22,7 @@ a{color:var(--gold)}
 section{max-width:60rem;margin:auto;padding:4rem 1.25rem;border-bottom:1px solid #f0bd5544}
 h2{font-size:2.2rem;margin-bottom:1.5rem;color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
-.ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;background:linear-gradient(160deg,#7d1726,var(--deep))}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;background:linear-gradient(160deg,color-mix(in srgb,var(--bg),#fff 12%),var(--deep))}
 .stage{aspect-ratio:16/9;font-size:1.3rem}
 .ctl{display:flex;justify-content:space-between;margin-top:1rem}
 button{font:500 1rem "Be Vietnam Pro",sans-serif;background:var(--gold);color:var(--deep);border:0;padding:.6rem 1.6rem;border-radius:2rem;cursor:pointer}
@@ -63,7 +63,7 @@ $('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag
 pics('#show .grid',c.show);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
 $('#work ul').replaceChildren(...c.work.map(x=>{const[t,...u]=x.split('|').map(v=>v.trim()),li=el('li',t);u.forEach((v,n)=>{let h;try{h=new URL(/^www\./i.test(v)?'https://'+v:v,location.href)}catch(e){return}if(!/^(https?|file):$/.test(h.protocol))return;const a=el('a',(/^\d+\.\w+$/.test(v)?'File ':'Link ')+(n+1));a.href=h.href;a.target='_blank';a.rel='noopener';a.style.marginLeft='.8rem';li.append(a)});return li}));
 const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
-videos(c.videos)}).catch(()=>{});
+videos(c.videos);const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
 </script>
 </body>
 </html>

@@ -28,5 +28,10 @@
  "contact": [
   "Điện thoại: (số của bạn)",
   "Email: (email của bạn)"
- ]
+ ],
+ "colors": {
+  "bg": "#1c49ce",
+  "gold": "#f0bd55",
+  "ink": "#fbeedc"
+ }
 }

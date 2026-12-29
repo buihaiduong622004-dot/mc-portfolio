@@ -63,20 +63,25 @@ addEventListener('pointermove',e=>{const s=document.getElementById('light').styl
 const $=q=>document.querySelector(q),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
 const split=l=>{const[a,b]=l.split('|');return[a.trim(),(b||'').trim()]};
 function pics(q,a){$(q).replaceChildren(...a.map(l=>{const[t,src]=split(l),d=el('div',src?'':t);d.className='ph';if(src){const m=el('img');m.src=src;m.alt=t;m.style.cssText='width:100%;height:100%;object-fit:cover';d.style.padding=0;d.append(m)}return d}))}
+function paint(e,k){if(!e||!k)return;const set=(p,v)=>v&&e.style.setProperty(p,v);set('--ink',k.ink);set('color',k.ink);set('--gold',k.title);set('--deep',k.box||k.bg);set('background',k.box||k.bg);set('--line',k.line);set('border-color',k.line);
+if(k.size)e.style.fontSize=k.size+'px';if(k.font){e.style.fontFamily='"'+k.font+'",sans-serif';e.querySelectorAll('h3').forEach(h=>h.style.fontFamily='inherit')}
+if(k.frame||k.line){e.classList.add('box');if(k.frame)e.classList.add('f-'+k.frame)}}
+function items(c){const all=c.itemStyles||{},p=$('#contact p');p.replaceChildren(...(c.contact||[]).map(x=>el('div',x)));
+for(const[k,q]of[['tv','#tv .grid'],['partners','#partners .grid'],['work','#work ul'],['contact','#contact p']])[...$(q).children].forEach((e,i)=>paint(e,(all[k]||[])[i]))}
 function events(c){const all=c.events||(c.show||[]).map(l=>{const[t,i]=split(l);return{title:t,images:i?[i]:[]}}),wrap=el('div'),more=el('button','Xem thêm'),less=el('button','Ẩn bớt');let n=5;
 const draw=()=>{wrap.replaceChildren(...all.slice(0,n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';b.append(el('h3',v.title),g);
 g.append(...(v.images||[]).map(src=>{const d=el('div'),m=el('img');d.className='ph';d.style.cssText='padding:0;border-radius:1rem;overflow:hidden';m.src=src;m.alt=v.title;m.loading='lazy';m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);return d}));
-if(v.desc)b.append(el('p',v.desc));return b}));more.hidden=n>=all.length;less.hidden=n<=5};
+if(v.desc)b.append(el('p',v.desc));paint(b,v.style);return b}));more.hidden=n>=all.length;less.hidden=n<=5};
 more.onclick=()=>{n+=5;draw()};less.onclick=()=>{n=5;draw();$('#show').scrollIntoView()};less.style.marginLeft='.6rem';draw();
 const h=$('#show h2');$('#show').replaceChildren(h,wrap,more,less);if(c.story){const b=el('div');b.className='box story';b.style.marginTop='1.5rem';b.append(el('p',c.story));$('#show').append(b)}}
 function styles(all){for(const id of['show','tv','video','work','partners','contact']){const x=$('#'+id),k=all[id]||{};
 if(id!='show'){const b=el('div');b.className='box';b.append(...[...x.children].filter(e=>e.tagName!='H2'));x.append(b)}
-if(k.frame)x.querySelectorAll('.box').forEach(b=>b.classList.add('f-'+k.frame));
+if(k.frame)x.querySelectorAll('.box').forEach(b=>{if(!/ f-/.test(' '+b.className))b.classList.add('f-'+k.frame)});
 const set=(p,v)=>v&&x.style.setProperty(p,v);set('--ink',k.ink);set('--gold',k.title);set('--line',k.line);set('--deep',k.box);set('background',k.bg);if(k.size)x.style.fontSize=k.size+'px';
 if(k.font){x.style.fontFamily='"'+k.font+'",sans-serif';x.classList.add('ff')}
 if(k.frame){const m=x.querySelector('.f-'+k.frame);if(m&&k.frame!='none')x.style.padding='3rem 1.25rem'}}
-const more=$('#show').querySelectorAll('button');more.forEach(b=>b.addEventListener('click',()=>{const f=(all.show||{}).frame;if(f)$('#show').querySelectorAll('.box').forEach(x=>x.classList.add('f-'+f))}))}
-function videos(list){const all=list.map(l=>{const[t,u='',g]=l.split('|').map(x=>x.trim());return{t,u,g:g||'Sự kiện'}}),cats=[...new Set(all.map(v=>v.g))];
+const more=$('#show').querySelectorAll('button');more.forEach(b=>b.addEventListener('click',()=>{const f=(all.show||{}).frame;if(f)$('#show').querySelectorAll('.box').forEach(x=>{if(!/ f-/.test(' '+x.className))x.classList.add('f-'+f)})}))}
+function videos(list,st=[]){const all=list.map((l,i)=>{const[t,u='',g]=l.split('|').map(x=>x.trim());return{t,u,g:g||'Sự kiện',s:st[i]}}),cats=[...new Set(all.map(v=>v.g))];
 const open=g=>{$('#tabs').replaceChildren(...cats.map(c=>{const k=el('button',c);k.style.cssText='margin:0 .6rem 1rem 0'+(c==g?'':';background:var(--deep);color:var(--ink)');k.setAttribute('aria-pressed',c==g);k.onclick=()=>open(c);return k}));
 $('#vids').replaceChildren(...all.filter(v=>v.g==g).map(v=>{const card=el('div'),id=(v.u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];card.style.cssText='background:var(--deep);padding:.8rem;border-radius:1rem';
 const href=id?'https://www.youtube.com/watch?v='+id:/^https?:\/\//i.test(v.u)?v.u:'',box=el(href?'a':'div');
@@ -84,14 +89,14 @@ if(href){box.href=href;box.target='_blank';box.rel='noopener';box.style.cssText=
 if(id){const w=el('div'),m=el('img'),p=el('span','▶');w.style.cssText='position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:.6rem';m.src='https://img.youtube.com/vi/'+id+'/hqdefault.jpg';m.alt='';m.style.cssText='width:100%;height:100%;object-fit:cover';
 p.style.cssText='position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#e00;color:#fff;border-radius:.7rem;padding:.3rem 1.4rem';w.append(m,p);box.append(w)}
 const h=el('h3',v.t);h.style.color='var(--gold)';box.append(h);card.append(box);
-return card}))};
+paint(card,v.s);return card}))};
 if(cats.length)open(cats[0])}
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
 $('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag+p').textContent=c.intro;
 events(c);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
 $('#work ul').replaceChildren(...c.work.map(x=>{const[t,...u]=x.split('|').map(v=>v.trim()),li=el('li',t);u.forEach((v,n)=>{let h;try{h=new URL(/^www\./i.test(v)?'https://'+v:v,location.href)}catch(e){return}if(!/^(https?|file):$/.test(h.protocol))return;const a=el('a',(/^\d+\.\w+$/.test(v)?'File ':'Link ')+(n+1));a.href=h.href;a.target='_blank';a.rel='noopener';a.style.marginLeft='.8rem';li.append(a)});return li}));
 const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
-videos(c.videos);styles(c.styles||{});const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
+videos(c.videos,(c.itemStyles||{}).videos);styles(c.styles||{});items(c);const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
 </script>
 <dialog id="zoom" aria-label="Xem ảnh"><div id="pan"><img alt="" draggable="false"></div><div id="bar"><button data-a="prev">Trước</button><button data-a="out" aria-label="Thu nhỏ">−</button><button data-a="in" aria-label="Phóng to">+</button><button data-a="next">Sau</button><button data-a="close">Đóng</button></div></dialog>
 <script>

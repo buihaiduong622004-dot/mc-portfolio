@@ -39,7 +39,7 @@ body{transition:opacity .6s}html{background:#2b030a}.loading body{opacity:0}
 section{color:var(--ink);border-radius:1.5rem}h2{font-size:2.2em}h3{font-size:1.2em}section.ff h2,section.ff h3,section.ff button{font-family:inherit}
 .box{background:var(--deep);border:1px solid var(--line,#fff2);border-radius:1.5rem;padding:1.4rem;margin-bottom:1.5rem;box-shadow:0 10px 30px #0004}.box h3{color:var(--gold);margin-bottom:.8rem}.box p{white-space:pre-line;margin-top:.8rem}
 .f-single{border:3px solid var(--line,var(--gold));border-radius:.4rem}.f-double{border:7px double var(--line,var(--gold))}.f-dashed{border:2px dashed var(--line,var(--gold))}.f-glow{border:1px solid var(--line,var(--gold));box-shadow:0 0 22px var(--line,var(--gold))}.f-none{background:none;border:0;box-shadow:none;padding:0}
-.box .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),16rem));justify-content:center}.ph{border-radius:1rem;overflow:hidden}#vids img{border-radius:.8rem}
+.box .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}#vids{grid-template-columns:repeat(2,minmax(0,1fr))!important}section{max-width:72rem}@media(max-width:600px){.box .grid,#vids{grid-template-columns:1fr!important}}.ph{border-radius:1rem;overflow:hidden}#vids img{border-radius:.8rem}
 .marq{overflow:hidden}.track{display:flex;width:max-content;animation:run linear infinite}.marq:hover .track{animation-play-state:paused}@keyframes run{to{transform:translateX(-50%)}}
 .lg{flex:none;width:9.5rem;height:5.5rem;margin-right:1.1rem;display:grid;place-items:center;text-align:center;border:1px solid var(--line,#fff3);border-radius:1rem;overflow:hidden;padding:.6rem!important;font-size:.85rem}.lg img{width:100%;height:4rem!important;object-fit:contain!important}
 @media(prefers-reduced-motion:reduce){.marq{overflow-x:auto}.track{animation:none}}
@@ -60,7 +60,7 @@ section{color:var(--ink);border-radius:1.5rem}h2{font-size:2.2em}h3{font-size:1.
 <section id="show"><h2>Sự kiện</h2><div class="grid"><div class="ph">Ảnh khai trương</div><div class="ph">Ảnh workshop</div><div class="ph">Ảnh year end party</div></div></section>
 <section id="tv"><h2>Truyền hình</h2><div class="grid"><div class="ph">Ảnh chương trình 1</div><div class="ph">Ảnh chương trình 2</div></div></section>
 <section id="video"><h2>Video</h2><div id="tabs"></div><div class="grid" id="vids" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),19rem));justify-content:center"></div></section>
-<section id="work"><h2>Kinh nghiệm</h2><ul><li>Giảng dạy MC nhí</li><li>Mentor cuộc thi</li><li>Lồng tiếng</li><li>VJ</li></ul></section>
+<section id="work"><h2>Kinh nghiệm khác</h2><div id="xtabs"></div><div id="xp"></div></section>
 <section id="partners"><h2>Đối tác</h2><div class="grid"><div class="ph">Logo đối tác 1</div><div class="ph">Logo đối tác 2</div><div class="ph">Logo đối tác 3</div></div></section>
 <section id="contact"><h2>Liên hệ</h2><p>Điện thoại: (số của bạn)<br>Email: (email của bạn)<br>Facebook: (trang của bạn)</p></section>
 <script>
@@ -72,10 +72,16 @@ function paint(e,k){if(!e||!k)return;const set=(p,v)=>v&&e.style.setProperty(p,v
 if(k.size)e.style.fontSize=k.size+'px';if(k.font){e.style.fontFamily='"'+k.font+'",sans-serif';e.querySelectorAll('h3').forEach(h=>h.style.fontFamily='inherit')}
 if(k.frame||k.line){e.classList.add('box');if(k.frame)e.classList.add('f-'+k.frame)}}
 function items(c){const all=c.itemStyles||{},p=$('#contact p');p.replaceChildren(...(c.contact||[]).map(x=>el('div',x)));
-for(const[k,q]of[['tv','#tv .grid'],['partners','#partners .grid'],['work','#work ul'],['contact','#contact p']])[...$(q).children].forEach((e,i)=>paint(e,(all[k]||[])[i]))}
+for(const[k,q]of[['tv','#tv .grid'],['partners','#partners .grid'],['contact','#contact p']])[...$(q).children].forEach((e,i)=>paint(e,(all[k]||[])[i]))}
 function marquee(){const g=$('#partners .grid');if(!g||!g.children.length)return;const list=[...g.children];list.forEach(e=>{e.classList.remove('ph');e.classList.add('lg')});
 const track=el('div');track.className='track';let set=[...list];while(set.length<8)set.push(...list.map(e=>e.cloneNode(true)));
 track.append(...set,...set.map(e=>{const k=e.cloneNode(true);k.setAttribute('aria-hidden','true');return k}));track.style.animationDuration=set.length*3+'s';g.className='marq';g.removeAttribute('style');g.replaceChildren(track)}
+function experience(c){const all=c.exp||(c.work||[]).map(l=>({title:l.split('|')[0].trim()})),frame=((c.styles||{}).work||{}).frame;
+const open=n=>{$('#xtabs').replaceChildren(...['Tất cả',...all.map(v=>v.title)].map((t,i)=>{const k=el('button',t);k.style.cssText='margin:0 .5rem .8rem 0'+(i-1==n?'':';background:var(--deep);color:var(--ink)');k.setAttribute('aria-pressed',i-1==n);k.onclick=()=>open(i-1);return k}));
+$('#xp').replaceChildren(...all.filter((v,i)=>n<0||i==n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';b.append(el('h3',v.title),g);
+g.append(...(v.images||[]).map(src=>{const d=el('div'),m=el('img');d.className='ph';d.style.padding=0;m.src=src;m.alt=v.title;m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);return d}));
+(v.audios||[]).forEach(a=>{const d=el('div'),p=el('audio');d.style.marginTop='1rem';p.controls=true;p.preload='metadata';p.src=a.url;p.style.width='100%';d.append(el('strong',a.name||'Ghi âm'),p);b.append(d)});
+if(v.note)b.append(el('p',v.note));paint(b,v.style);if(frame&&!/ f-/.test(' '+b.className))b.classList.add('f-'+frame);return b}))};open(-1)}
 function events(c){const all=c.events||(c.show||[]).map(l=>{const[t,i]=split(l);return{title:t,images:i?[i]:[]}}),wrap=el('div'),more=el('button','Xem thêm'),less=el('button','Ẩn bớt');let n=5;
 const draw=()=>{wrap.replaceChildren(...all.slice(0,n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';b.append(el('h3',v.title),g);
 g.append(...(v.images||[]).map(src=>{const d=el('div'),m=el('img');d.className='ph';d.style.cssText='padding:0;border-radius:1rem;overflow:hidden';m.src=src;m.alt=v.title;m.loading='lazy';m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);return d}));
@@ -83,7 +89,7 @@ if(v.desc)b.append(el('p',v.desc));paint(b,v.style);return b}));more.hidden=n>=a
 more.onclick=()=>{n+=5;draw()};less.onclick=()=>{n=5;draw();$('#show').scrollIntoView()};less.style.marginLeft='.6rem';draw();
 const h=$('#show h2');$('#show').replaceChildren(h,wrap,more,less);if(c.story){const b=el('div');b.className='box story';b.style.marginTop='1.5rem';b.append(el('p',c.story));$('#show').append(b)}}
 function styles(all){for(const id of['show','tv','video','work','partners','contact']){const x=$('#'+id),k=all[id]||{};
-if(id!='show'){const b=el('div');b.className='box';b.append(...[...x.children].filter(e=>e.tagName!='H2'));x.append(b)}
+if(id!='show'&&id!='work'){const b=el('div');b.className='box';b.append(...[...x.children].filter(e=>e.tagName!='H2'));x.append(b)}
 if(k.frame)x.querySelectorAll('.box').forEach(b=>{if(!/ f-/.test(' '+b.className))b.classList.add('f-'+k.frame)});
 const set=(p,v)=>v&&x.style.setProperty(p,v);set('--ink',k.ink);set('--gold',k.title);set('--line',k.line);set('--deep',k.box);set('background',k.bg);if(k.size)x.style.fontSize=k.size+'px';
 if(k.font){x.style.fontFamily='"'+k.font+'",sans-serif';x.classList.add('ff')}
@@ -102,7 +108,7 @@ if(cats.length)open(cats[0])}
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
 $('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag+p').textContent=c.intro;
 events(c);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
-$('#work ul').replaceChildren(...c.work.map(x=>{const[t,...u]=x.split('|').map(v=>v.trim()),li=el('li',t);u.forEach((v,n)=>{let h;try{h=new URL(/^www\./i.test(v)?'https://'+v:v,location.href)}catch(e){return}if(!/^(https?|file):$/.test(h.protocol))return;const a=el('a',(/^\d+\.\w+$/.test(v)?'File ':'Link ')+(n+1));a.href=h.href;a.target='_blank';a.rel='noopener';a.style.marginLeft='.8rem';li.append(a)});return li}));
+experience(c);
 const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
 videos(c.videos,(c.itemStyles||{}).videos);styles(c.styles||{});items(c);marquee();const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
 </script>

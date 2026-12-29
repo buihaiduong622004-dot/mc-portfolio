@@ -18,7 +18,7 @@ const web=location.hostname.endsWith('.github.io'),owner=web?location.hostname.s
 const API='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,el=(t,p={})=>Object.assign(document.createElement(t),p);
 const T={name:'Tên MC',slogan:'Câu slogan',intro:'Giới thiệu'};
-const L={bgs:['Nền đầu trang (ảnh, GIF, video mp4 hoặc link YouTube)','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],work:['4. Kinh nghiệm','multi'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
+const L={bgs:['Nền đầu trang (ảnh, GIF, video mp4 hoặc link YouTube)','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
 let sha;
 const box=t=>{const f=el('fieldset');f.append(el('legend',{textContent:t}));$('fields').append(f);return f};
 const top_=box('Thông tin chung');
@@ -52,6 +52,15 @@ f.onchange=async()=>{$('save').disabled=true;try{for(const x of f.files){say('Đ
 r.append(t,d,imgs,a,el('label',{textContent:'Chọn ảnh từ máy (được nhiều ảnh)'}),f,del);return wrap(r,v.style)}
 const addEv=el('button',{type:'button',textContent:'+ Thêm sự kiện'});addEv.onclick=()=>evList.append(ev());
 evBox.append(evList,addEv,el('label',{textContent:'Mô tả dưới sự kiện (câu chuyện của bạn)'}),story);
+const expBox=box('4. Kinh nghiệm khác'),xList=el('div');
+function xp(v={}){const r=el('fieldset',{className:'ev'}),t=el('input',{className:'xt',value:v.title||'',placeholder:'Tên nhóm (vd: Lồng tiếng)'}),note=el('textarea',{className:'xn',rows:3,value:v.note||'',placeholder:'Ghi chú'}),imgs=el('div'),auds=el('div');
+const del=(w,label)=>{const x=el('button',{type:'button',textContent:label});x.onclick=()=>w.remove();return x};
+const img=u=>{const w=el('div',{className:'row'});w.append(el('input',{className:'xi',value:u,placeholder:'Link ảnh'}),del(w,'Bỏ ảnh'));imgs.append(w)};
+const aud=(a={})=>{const w=el('div',{className:'row xa'}),n=el('input',{className:'an',value:a.name||'',placeholder:'Tên đoạn ghi âm'}),u=el('input',{className:'au',value:a.url||'',placeholder:'Link file ghi âm'});w.append(n,u,del(w,'Bỏ ghi âm'));auds.append(w)};
+(v.images||[]).forEach(img);(v.audios||[]).forEach(aud);
+const pick=(label,accept,add)=>{const l=el('label',{textContent:label}),f=el('input',{type:'file',multiple:true,accept});f.onchange=async()=>{$('save').disabled=true;try{for(const x of f.files){say('Đang tải '+x.name+'...');add(await up(x),x)}say('Đã tải xong. Nhớ bấm Lưu thay đổi.')}catch(e){say(e.message)}f.value='';$('save').disabled=false};l.append(f);return l};
+r.append(t,note,imgs,pick('Thêm ảnh từ máy','image/*',img),auds,pick('Thêm file ghi âm (mp3, m4a, wav)','audio/*',(u,x)=>aud({name:x.name.replace(/\.\w+$/,''),url:u})),del(r,'Xoá nhóm này'));return wrap(r,v.style)}
+const addX=el('button',{type:'button',textContent:'+ Thêm nhóm kinh nghiệm'});addX.onclick=()=>xList.append(xp());expBox.append(xList,addX);
 const SEC={show:'Sự kiện',tv:'Truyền hình',video:'Video',work:'Kinh nghiệm',partners:'Đối tác',contact:'Liên hệ'};
 const P={bg:'Màu nền mục',ink:'Màu chữ',title:'Màu tiêu đề',box:'Màu nền khung',line:'Màu viền khung'};
 const D={},DEF={bg:'#4a0712',ink:'#fbeedc',title:'#f0bd55',box:'#2b030a',line:'#f0bd55'};
@@ -62,7 +71,7 @@ sel('font','Phông chữ',['','Be Vietnam Pro','Playfair Display','Montserrat','
 sel('size','Cỡ chữ',[['','Mặc định'],['15','Nhỏ'],['19','Lớn'],['22','Rất lớn']]);
 sel('frame','Loại khung',[['','Bo tròn mờ'],['single','Viền đơn'],['double','Viền đôi'],['dashed','Viền đứt'],['glow','Phát sáng'],['none','Không khung']]);D[s]=d}
 for(const k in L){const f=box(L[k][0]),list=el('div',{id:k}),add=el('button',{type:'button',textContent:'+ Thêm mục'});add.onclick=()=>list.append(k=='bgs'?row(k):wrap(row(k)));f.append(list,add)}
-for(const s in SEC){const f=s=='show'?evBox:$(s=='video'?'videos':s).parentElement,w=el('div',{className:'pair'});D[s].open=innerWidth>700;f.before(w);w.append(D[s],f)}
+for(const s in SEC){const f=s=='show'?evBox:s=='work'?expBox:$(s=='video'?'videos':s).parentElement,w=el('div',{className:'pair'});D[s].open=innerWidth>700;f.before(w);w.append(D[s],f)}
 function wrap(r,v={}){const d=el('details',{className:'st'}),b=el('div'),p=el('div',{className:'pair'});d.append(el('summary',{textContent:'Kiểu mục này'}));
 for(const k in P){const l=el('label',{textContent:P[k]+' '}),on=el('input',{type:'checkbox',checked:!!v[k],style:'width:auto'}),c=el('input',{type:'color',value:v[k]||DEF[k],style:'height:2rem'});on.dataset.on=k;c.dataset.c=k;c.oninput=()=>on.checked=true;l.append(on,c);d.append(l)}
 for(const[k,t,o]of[['font','Phông chữ',['','Be Vietnam Pro','Playfair Display','Montserrat','Lora','Dancing Script','Oswald'].map(f=>[f,f||'Mặc định'])],['size','Cỡ chữ',[['','Mặc định'],['15','Nhỏ'],['19','Lớn'],['22','Rất lớn']]],['frame','Loại khung',[['','Theo mục'],['single','Viền đơn'],['double','Viền đôi'],['dashed','Viền đứt'],['glow','Phát sáng'],['none','Không khung']]]]){const l=el('label',{textContent:t}),x=el('select');x.dataset.s=k;for(const[a,n]of o)x.append(new Option(n,a));x.value=v[k]||'';l.append(x);d.append(l)}
@@ -79,12 +88,15 @@ const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.repla
 for(const k in T)$(k).value=c[k];for(const k in L)$(k).replaceChildren(...(c[k]||[]).map(x=>row(k,x)));for(const k in C)$('c_'+k).value=(c.colors||{})[k]||C[k][1];evList.replaceChildren(...(c.events||(c.show||[]).map(l=>{const[t,i]=l.split('|').map(x=>x.trim());return{title:t,images:i?[i]:[]}})).map(ev));story.value=c.story||'';
 for(const s in SEC){const k=(c.styles||{})[s]||{};for(const p in P){$(`on_${s}_${p}`).checked=!!k[p];if(k[p])$(`st_${s}_${p}`).value=k[p]}for(const p of['font','size','frame'])$(`st_${s}_${p}`).value=k[p]||''}
 for(const k in L)if(k!='bgs')[...$(k).children].forEach((r,i)=>wrap(r,((c.itemStyles||{})[k]||[])[i]||{}));
-previews();$('form').hidden=false;say('')}catch(e){say(e.message)}};
+previews();xList.replaceChildren(...(c.exp||(c.work||[]).map(l=>({title:l.split('|')[0].trim()}))).map(x=>xp(x)));
+$('form').hidden=false;say('')}catch(e){say(e.message)}};
 $('save').onclick=async()=>{try{say('Đang lưu...');const c={};for(const k in T)c[k]=$(k).value.trim();
 for(const k in L)c[k]=[...$(k).children].map(r=>{const a=r.querySelector('.a').value.trim(),v=[...r.querySelectorAll('.b')].map(b=>b.value.trim()).filter(x=>x);const u=r.querySelector('.u');if(u){const t=u.value.trim();return a||t?[a,t,r.querySelector('.g').value.trim()].join(' | '):''}return[a,...v].join(v.length?' | ':'')}).filter(x=>x);
 c.colors={};for(const k in C)c.colors[k]=$('c_'+k).value;
 c.events=[...evList.children].map(r=>({style:read(r),title:r.querySelector('.t').value.trim(),desc:r.querySelector('.d').value.trim(),images:[...r.querySelectorAll('.i')].map(i=>i.value.trim()).filter(x=>x)}));c.story=story.value.trim();
 c.styles={};for(const s in SEC){const k=c.styles[s]={};for(const p in P)if($(`on_${s}_${p}`).checked)k[p]=$(`st_${s}_${p}`).value;for(const p of['font','size','frame']){const v=$(`st_${s}_${p}`).value;if(v)k[p]=v}}
 c.itemStyles={};for(const k in L)if(k!='bgs')c.itemStyles[k]=[...$(k).children].filter(r=>r.querySelector('.a').value.trim()||[...r.querySelectorAll('.b,.u')].some(i=>i.value.trim())).map(read);
+const val=(r,q)=>r.querySelector(q).value.trim();
+c.exp=[...xList.children].map(r=>({style:read(r),title:val(r,'.xt'),note:val(r,'.xn'),images:[...r.querySelectorAll('.xi')].map(i=>i.value.trim()).filter(x=>x),audios:[...r.querySelectorAll('.xa')].map(a=>({name:val(a,'.an'),url:val(a,'.au')})).filter(a=>a.url)}));
 const r=await gh('content.json',{method:'PUT',body:JSON.stringify({message:'Cập nhật nội dung',sha,content:b64(new TextEncoder().encode(JSON.stringify(c,null,1)))})});sha=r.content.sha;say('Đã lưu. Đợi 1-2 phút rồi tải lại trang chính.')}catch(e){say(e.message)}};
 </script></body></html>

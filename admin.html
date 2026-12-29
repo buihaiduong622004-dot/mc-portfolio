@@ -15,7 +15,7 @@ const web=location.hostname.endsWith('.github.io'),owner=web?location.hostname.s
 const API='https://api.github.com/repos/'+owner+'/'+repo+'/contents/';
 const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,el=(t,p={})=>Object.assign(document.createElement(t),p);
 const T={name:'Tên MC',slogan:'Câu slogan',intro:'Giới thiệu'};
-const L={bgs:['Ảnh nền đầu trang (tự chuyển)','pic'],show:['1. Sự kiện','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],work:['4. Kinh nghiệm','multi'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
+const L={bgs:['Nền đầu trang (ảnh, GIF, video mp4 hoặc link YouTube)','pic'],show:['1. Sự kiện','pic'],tv:['2. Truyền hình','pic'],videos:['3. Video','video'],work:['4. Kinh nghiệm','multi'],partners:['5. Đối tác (logo)','pic'],contact:['6. Liên hệ','text']};
 let sha;
 const box=t=>{const f=el('fieldset');f.append(el('legend',{textContent:t}));$('fields').append(f);return f};
 const top_=box('Thông tin chung');
@@ -31,8 +31,8 @@ r.append(links,more,el('label',{textContent:'Hoặc chọn file (được nhiề
 else if(type=='video'){const[u='',g='Sự kiện']=p.slice(1).map(x=>x.trim());
 r.append(el('input',{className:'u',value:u,placeholder:'Dán link YouTube'}),el('label',{textContent:'Đề mục (vd: Sự kiện, Truyền hình)'}),el('input',{className:'g',value:g}))}
 else if(type!='text'){const b=el('input',{className:'b',value:p.slice(1).join('|').trim(),placeholder:type=='video'?'Dán link YouTube':'Dán link ảnh, hoặc chọn file bên dưới'});r.append(b);
-if(type=='pic'){const img=el('img',{alt:''}),see=src=>{img.hidden=!src;if(src)img.src=src};
-const f=el('input',{type:'file',accept:'image/*'});see(b.value&&new URL(b.value,SITE).href);b.oninput=()=>see(b.value&&new URL(b.value,SITE).href);
+if(type=='pic'){const img=el('img',{alt:''}),see=src=>{img.hidden=!src||/\.(mp4|webm|mov)($|\?)|youtu/i.test(b.value);if(!img.hidden)img.src=src};
+const f=el('input',{type:'file',accept:k=='bgs'?'image/*,video/mp4,video/webm':'image/*'});see(b.value&&new URL(b.value,SITE).href);b.oninput=()=>see(b.value&&new URL(b.value,SITE).href);
 f.onchange=async()=>{const x=f.files[0];if(!x)return;$('save').disabled=true;try{say('Đang tải ảnh...');const n=Date.now()+'.'+x.name.split('.').pop().toLowerCase();
 await gh(n,{method:'PUT',body:JSON.stringify({message:'Thêm ảnh',content:b64(new Uint8Array(await x.arrayBuffer()))})});b.value=n;see(URL.createObjectURL(x));say('Đã tải ảnh. Nhớ bấm Lưu thay đổi.')}catch(e){say(e.message)}$('save').disabled=false};
 r.append(f,img)}}

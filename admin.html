@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Cập nhật trang MC</title>
+<style>body{max-width:40rem;margin:auto;padding:1rem;font:16px/1.5 sans-serif}label{display:block;margin-top:1rem;font-weight:bold}input,textarea{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}button{margin-top:1rem;padding:.7rem 1.5rem;font:inherit}#msg{white-space:pre-line}</style></head><body>
+<h1>Cập nhật trang</h1>
+<label>Mã truy cập GitHub (token)<input id="token" type="password"></label>
+<button id="load">Đăng nhập</button>
+<div id="form" hidden>
+<div id="fields"></div>
+<label>Tải ảnh lên (ảnh sẽ có đường dẫn để dán vào ô bên trên)<input id="file" type="file" accept="image/*"></label>
+<button id="save">Lưu thay đổi</button>
+</div>
+<p id="msg" role="status"></p>
+<script>
+const API='https://api.github.com/repos/buihaiduong622004-dot/mc-portfolio/contents/';
+const F={name:'Tên MC',slogan:'Câu slogan',intro:'Giới thiệu',show:'Sự kiện (mỗi dòng: chú thích | tên ảnh)',tv:'Truyền hình (chú thích | tên ảnh)',videos:'Video (tên | link YouTube)',work:'Kinh nghiệm (mỗi dòng một mục)',partners:'Đối tác (tên | tên ảnh logo)',contact:'Liên hệ (mỗi dòng một mục)'};
+const one=['name','slogan','intro'],$=id=>document.getElementById(id),say=t=>$('msg').textContent=t;
+let sha;
+for(const k in F){const l=document.createElement('label');l.textContent=F[k];const i=document.createElement(one.includes(k)?'input':'textarea');i.id=k;i.rows=4;l.append(i);$('fields').append(l)}
+const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('Lỗi '+r.status+(r.status==401?': sai hoặc hết hạn token':r.status==403||r.status==404?': token chưa đủ quyền hoặc thiếu file':''));return r.json()};
+const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)};
+$('load').onclick=async()=>{try{say('Đang tải...');const f=await gh('content.json');sha=f.sha;
+const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,'')),x=>x.charCodeAt(0))));
+for(const k in F)$(k).value=one.includes(k)?c[k]:c[k].join('\n');$('form').hidden=false;say('')}catch(e){say(e.message)}};
+$('save').onclick=async()=>{try{say('Đang lưu...');const c={};for(const k in F){const v=$(k).value.trim();c[k]=one.includes(k)?v:v.split('\n').filter(x=>x.trim())}
+const r=await gh('content.json',{method:'PUT',body:JSON.stringify({message:'Cập nhật nội dung',sha,content:b64(new TextEncoder().encode(JSON.stringify(c,null,1)))})});sha=r.content.sha;say('Đã lưu. Đợi 1-2 phút rồi tải lại trang chính.')}catch(e){say(e.message)}};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{say('Đang tải ảnh...');const n=Date.now()+'.'+f.name.split('.').pop().toLowerCase();
+await gh(n,{method:'PUT',body:JSON.stringify({message:'Thêm ảnh',content:b64(new Uint8Array(await f.arrayBuffer()))})});say('Đã tải ảnh. Thêm vào dòng cần dùng: | '+n+'\nRồi bấm Lưu thay đổi.')}catch(x){say(x.message)}};
+</script></body></html>

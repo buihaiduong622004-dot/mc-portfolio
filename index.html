@@ -45,9 +45,20 @@ li{list-style:none;padding:.6rem 0;border-bottom:1px dotted #f0bd5566}
 <section id="contact"><h2>Liên hệ</h2><p>Điện thoại: (số của bạn)<br>Email: (email của bạn)<br>Facebook: (trang của bạn)</p></section>
 <script>
 addEventListener('pointermove',e=>{const s=document.getElementById('light').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
-const list=['Video 1: dẫn đại nhạc hội','Video 2: dẫn workshop','Video 3: dẫn khai trương'];let i=0;
-const go=d=>{i=(i+d+list.length)%list.length;document.getElementById('v').textContent=list[i]};
-document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+let list=[],i=0;
+const $=q=>document.querySelector(q),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+const split=l=>{const[a,b]=l.split('|');return[a.trim(),(b||'').trim()]};
+function pics(q,a){$(q).replaceChildren(...a.map(l=>{const[t,src]=split(l),d=el('div',src?'':t);d.className='ph';if(src){const m=el('img');m.src=src;m.alt=t;m.style.cssText='width:100%;height:100%;object-fit:cover';d.style.padding=0;d.append(m)}return d}))}
+function show(){const v=$('#v');if(!list.length)return;const[t,u]=split(list[i]),id=(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+if(id){const f=el('iframe');f.src='https://www.youtube.com/embed/'+id;f.title=t;f.allowFullscreen=true;f.style.cssText='width:100%;height:100%;border:0';v.style.padding=0;v.replaceChildren(f)}else{v.style.padding='';v.textContent=t}}
+const go=d=>{if(list.length){i=(i+d+list.length)%list.length;show()}};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
+$('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag+p').textContent=c.intro;
+pics('#show .grid',c.show);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
+$('#work ul').replaceChildren(...c.work.map(x=>el('li',x)));
+const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
+list=c.videos;show()}).catch(()=>{});
 </script>
 </body>
 </html>

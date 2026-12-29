@@ -36,7 +36,11 @@ section{transition:opacity .8s ease-out,transform .8s ease-out,filter .9s ease-i
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 nav{margin:0;padding:1rem;gap:.4rem 2rem;background:var(--deep);border-block:1px solid #fff2;text-transform:uppercase}nav a{color:var(--ink);text-decoration:none;font-weight:700}nav a:hover,nav a:focus-visible{color:var(--gold)}
 body{transition:opacity .6s}html{background:#2b030a}.loading body{opacity:0}
+section{color:var(--ink);border-radius:1.5rem}h2{font-size:2.2em}h3{font-size:1.2em}section.ff h2,section.ff h3,section.ff button{font-family:inherit}
+.box{background:var(--deep);border:1px solid var(--line,#fff2);border-radius:1.5rem;padding:1.4rem;margin-bottom:1.5rem;box-shadow:0 10px 30px #0004}.box h3{color:var(--gold);margin-bottom:.8rem}.box p{white-space:pre-line;margin-top:.8rem}
+.f-single{border:3px solid var(--line,var(--gold));border-radius:.4rem}.f-double{border:7px double var(--line,var(--gold))}.f-dashed{border:2px dashed var(--line,var(--gold))}.f-glow{border:1px solid var(--line,var(--gold));box-shadow:0 0 22px var(--line,var(--gold))}.f-none{background:none;border:0;box-shadow:none;padding:0}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Dancing+Script:wght@500;700&family=Oswald:wght@400;600&display=swap">
 <script>const ready=()=>document.documentElement.classList.remove('loading');document.documentElement.classList.add('loading');setTimeout(ready,6000)</script>
 </head>
 <body>
@@ -59,6 +63,19 @@ addEventListener('pointermove',e=>{const s=document.getElementById('light').styl
 const $=q=>document.querySelector(q),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
 const split=l=>{const[a,b]=l.split('|');return[a.trim(),(b||'').trim()]};
 function pics(q,a){$(q).replaceChildren(...a.map(l=>{const[t,src]=split(l),d=el('div',src?'':t);d.className='ph';if(src){const m=el('img');m.src=src;m.alt=t;m.style.cssText='width:100%;height:100%;object-fit:cover';d.style.padding=0;d.append(m)}return d}))}
+function events(c){const all=c.events||(c.show||[]).map(l=>{const[t,i]=split(l);return{title:t,images:i?[i]:[]}}),wrap=el('div'),more=el('button','Xem thêm'),less=el('button','Ẩn bớt');let n=5;
+const draw=()=>{wrap.replaceChildren(...all.slice(0,n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';b.append(el('h3',v.title),g);
+g.append(...(v.images||[]).map(src=>{const d=el('div'),m=el('img');d.className='ph';d.style.cssText='padding:0;border-radius:1rem;overflow:hidden';m.src=src;m.alt=v.title;m.loading='lazy';m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);return d}));
+if(v.desc)b.append(el('p',v.desc));return b}));more.hidden=n>=all.length;less.hidden=n<=5};
+more.onclick=()=>{n+=5;draw()};less.onclick=()=>{n=5;draw();$('#show').scrollIntoView()};less.style.marginLeft='.6rem';draw();
+const h=$('#show h2');$('#show').replaceChildren(h,wrap,more,less);if(c.story){const b=el('div');b.className='box story';b.style.marginTop='1.5rem';b.append(el('p',c.story));$('#show').append(b)}}
+function styles(all){for(const id of['show','tv','video','work','partners','contact']){const x=$('#'+id),k=all[id]||{};
+if(id!='show'){const b=el('div');b.className='box';b.append(...[...x.children].filter(e=>e.tagName!='H2'));x.append(b)}
+if(k.frame)x.querySelectorAll('.box').forEach(b=>b.classList.add('f-'+k.frame));
+const set=(p,v)=>v&&x.style.setProperty(p,v);set('--ink',k.ink);set('--gold',k.title);set('--line',k.line);set('--deep',k.box);set('background',k.bg);if(k.size)x.style.fontSize=k.size+'px';
+if(k.font){x.style.fontFamily='"'+k.font+'",sans-serif';x.classList.add('ff')}
+if(k.frame){const m=x.querySelector('.f-'+k.frame);if(m&&k.frame!='none')x.style.padding='3rem 1.25rem'}}
+const more=$('#show').querySelectorAll('button');more.forEach(b=>b.addEventListener('click',()=>{const f=(all.show||{}).frame;if(f)$('#show').querySelectorAll('.box').forEach(x=>x.classList.add('f-'+f))}))}
 function videos(list){const all=list.map(l=>{const[t,u='',g]=l.split('|').map(x=>x.trim());return{t,u,g:g||'Sự kiện'}}),cats=[...new Set(all.map(v=>v.g))];
 const open=g=>{$('#tabs').replaceChildren(...cats.map(c=>{const k=el('button',c);k.style.cssText='margin:0 .6rem 1rem 0'+(c==g?'':';background:var(--deep);color:var(--ink)');k.setAttribute('aria-pressed',c==g);k.onclick=()=>open(c);return k}));
 $('#vids').replaceChildren(...all.filter(v=>v.g==g).map(v=>{const card=el('div'),id=(v.u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1];card.style.cssText='background:var(--deep);padding:.8rem;border-radius:1rem';
@@ -71,10 +88,10 @@ return card}))};
 if(cats.length)open(cats[0])}
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{
 $('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag+p').textContent=c.intro;
-pics('#show .grid',c.show);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
+events(c);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
 $('#work ul').replaceChildren(...c.work.map(x=>{const[t,...u]=x.split('|').map(v=>v.trim()),li=el('li',t);u.forEach((v,n)=>{let h;try{h=new URL(/^www\./i.test(v)?'https://'+v:v,location.href)}catch(e){return}if(!/^(https?|file):$/.test(h.protocol))return;const a=el('a',(/^\d+\.\w+$/.test(v)?'File ':'Link ')+(n+1));a.href=h.href;a.target='_blank';a.rel='noopener';a.style.marginLeft='.8rem';li.append(a)});return li}));
 const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
-videos(c.videos);const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
+videos(c.videos);styles(c.styles||{});const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
 </script>
 <dialog id="zoom" aria-label="Xem ảnh"><div id="pan"><img alt="" draggable="false"></div><div id="bar"><button data-a="prev">Trước</button><button data-a="out" aria-label="Thu nhỏ">−</button><button data-a="in" aria-label="Phóng to">+</button><button data-a="next">Sau</button><button data-a="close">Đóng</button></div></dialog>
 <script>

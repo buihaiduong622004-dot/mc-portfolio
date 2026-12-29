@@ -39,6 +39,7 @@ body{transition:opacity .6s}html{background:#2b030a}.loading body{opacity:0}
 section{color:var(--ink);border-radius:1.5rem}h2{font-size:2.2em}h3{font-size:1.2em}section.ff h2,section.ff h3,section.ff button{font-family:inherit}
 .box{background:var(--deep);border:1px solid var(--line,#fff2);border-radius:1.5rem;padding:1.4rem;margin-bottom:1.5rem;box-shadow:0 10px 30px #0004}.box h3{color:var(--gold);margin-bottom:.8rem}.box p{white-space:pre-line;margin-top:.8rem}
 .f-single{border:3px solid var(--line,var(--gold));border-radius:.4rem}.f-double{border:7px double var(--line,var(--gold))}.f-dashed{border:2px dashed var(--line,var(--gold))}.f-glow{border:1px solid var(--line,var(--gold));box-shadow:0 0 22px var(--line,var(--gold))}.f-none{background:none;border:0;box-shadow:none;padding:0}
+.box .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),16rem));justify-content:center}.ph{border-radius:1rem;overflow:hidden}#vids img{border-radius:.8rem}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Dancing+Script:wght@500;700&family=Oswald:wght@400;600&display=swap">
 <script>const ready=()=>document.documentElement.classList.remove('loading');document.documentElement.classList.add('loading');setTimeout(ready,6000)</script>
@@ -54,7 +55,7 @@ section{color:var(--ink);border-radius:1.5rem}h2{font-size:2.2em}h3{font-size:1.
 
 <section id="show"><h2>Sự kiện</h2><div class="grid"><div class="ph">Ảnh khai trương</div><div class="ph">Ảnh workshop</div><div class="ph">Ảnh year end party</div></div></section>
 <section id="tv"><h2>Truyền hình</h2><div class="grid"><div class="ph">Ảnh chương trình 1</div><div class="ph">Ảnh chương trình 2</div></div></section>
-<section id="video"><h2>Video</h2><div id="tabs"></div><div class="grid" id="vids" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))"></div></section>
+<section id="video"><h2>Video</h2><div id="tabs"></div><div class="grid" id="vids" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),19rem));justify-content:center"></div></section>
 <section id="work"><h2>Kinh nghiệm</h2><ul><li>Giảng dạy MC nhí</li><li>Mentor cuộc thi</li><li>Lồng tiếng</li><li>VJ</li></ul></section>
 <section id="partners"><h2>Đối tác</h2><div class="grid"><div class="ph">Logo đối tác 1</div><div class="ph">Logo đối tác 2</div><div class="ph">Logo đối tác 3</div></div></section>
 <section id="contact"><h2>Liên hệ</h2><p>Điện thoại: (số của bạn)<br>Email: (email của bạn)<br>Facebook: (trang của bạn)</p></section>

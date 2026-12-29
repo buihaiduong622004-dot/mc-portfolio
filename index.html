@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio MC (bản mẫu)</title>
+<meta name="claude:search" content="Bản mẫu trang portfolio một trang cho MC, nội dung tạm. Có mục sự kiện, truyền hình, video, kinh nghiệm, đối tác và liên hệ. Nền đỏ sân khấu, ánh đèn vàng đi theo con trỏ.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Be+Vietnam+Pro:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4a0712;--deep:#2b030a;--ink:#fbeedc;--gold:#f0bd55;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:300 1.05rem/1.7 "Be Vietnam Pro",sans-serif}
+#light{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(360px at var(--x,50%) var(--y,25%),rgba(240,189,85,.2),transparent 70%)}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;background:repeating-linear-gradient(90deg,var(--deep) 0,var(--bg) 45px,var(--deep) 90px)}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.25}
+h1{font-size:clamp(3rem,13vw,8rem);color:var(--gold)}
+header p{max-width:36rem;margin-top:1rem}
+.tag{font:600 1.5rem "Playfair Display",serif}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.5rem;margin-top:2rem}
+a{color:var(--gold)}
+section{max-width:60rem;margin:auto;padding:4rem 1.25rem;border-bottom:1px solid #f0bd5544}
+h2{font-size:2.2rem;margin-bottom:1.5rem;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.ph{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;padding:1rem;background:linear-gradient(160deg,#7d1726,var(--deep))}
+.stage{aspect-ratio:16/9;font-size:1.3rem}
+.ctl{display:flex;justify-content:space-between;margin-top:1rem}
+button{font:500 1rem "Be Vietnam Pro",sans-serif;background:var(--gold);color:var(--deep);border:0;padding:.6rem 1.6rem;border-radius:2rem;cursor:pointer}
+li{list-style:none;padding:.6rem 0;border-bottom:1px dotted #f0bd5566}
+</style>
+</head>
+<body>
+<div id="light"></div>
+<header>
+<h1>MC Tên Bạn</h1>
+<p class="tag">Duyên dáng trên sân khấu, chủ động trong mọi tình huống</p>
+<p>Đoạn giới thiệu ngắn: số năm làm MC, thể loại chương trình thường dẫn và thành tích nổi bật.</p>
+<nav><a href="#show">Sự kiện</a><a href="#tv">Truyền hình</a><a href="#video">Video</a><a href="#work">Kinh nghiệm</a><a href="#partners">Đối tác</a><a href="#contact">Liên hệ</a></nav>
+</header>
+<section id="show"><h2>Sự kiện</h2><div class="grid"><div class="ph">Ảnh khai trương</div><div class="ph">Ảnh workshop</div><div class="ph">Ảnh year end party</div></div></section>
+<section id="tv"><h2>Truyền hình</h2><div class="grid"><div class="ph">Ảnh chương trình 1</div><div class="ph">Ảnh chương trình 2</div></div></section>
+<section id="video"><h2>Video</h2><div class="ph stage" id="v" aria-live="polite">Video 1: dẫn đại nhạc hội</div><div class="ctl"><button id="prev">Trước</button><button id="next">Sau</button></div></section>
+<section id="work"><h2>Kinh nghiệm</h2><ul><li>Giảng dạy MC nhí</li><li>Mentor cuộc thi</li><li>Lồng tiếng</li><li>VJ</li></ul></section>
+<section id="partners"><h2>Đối tác</h2><div class="grid"><div class="ph">Logo đối tác 1</div><div class="ph">Logo đối tác 2</div><div class="ph">Logo đối tác 3</div></div></section>
+<section id="contact"><h2>Liên hệ</h2><p>Điện thoại: (số của bạn)<br>Email: (email của bạn)<br>Facebook: (trang của bạn)</p></section>
+<script>
+addEventListener('pointermove',e=>{const s=document.getElementById('light').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
+const list=['Video 1: dẫn đại nhạc hội','Video 2: dẫn workshop','Video 3: dẫn khai trương'];let i=0;
+const go=d=>{i=(i+d+list.length)%list.length;document.getElementById('v').textContent=list[i]};
+document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
+</script>
+</body>
+</html>

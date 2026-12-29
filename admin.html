@@ -3,7 +3,8 @@
 <meta name="robots" content="noindex"><title>Cập nhật trang MC</title>
 <style>body{max-width:80rem;margin:auto;padding:1rem;font:16px/1.5 sans-serif}label{display:block;margin-top:1rem;font-weight:bold}input,textarea{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}button{margin-top:1rem;padding:.7rem 1.5rem;font:inherit}#msg{white-space:pre-line}fieldset{margin-top:1.5rem;border:2px solid #7d1726;border-radius:8px;padding:1rem}legend{font-size:1.25rem;font-weight:bold;color:#7d1726;padding:0 .4rem}.row{border-bottom:1px solid #ccc;padding:.6rem 0}.row input{margin-top:.4rem}.row img{max-height:90px;display:block;margin-top:.4rem}.row button{margin-top:.4rem;padding:.3rem .8rem}.pair{display:grid;grid-template-columns:17rem 1fr;align-items:start;margin-top:1.5rem}.pair>fieldset{margin:0;min-width:0}
 details{position:relative;border:2px solid #7d1726;border-radius:8px;padding:.8rem;margin-right:1.5rem;background:#fbf1f2}details::after{content:"";position:absolute;left:100%;top:1.5rem;width:1.5rem;border-top:2px solid #7d1726}summary{font-weight:bold;cursor:pointer}details select{display:block;width:100%;padding:.3rem}
-@media(max-width:700px){.pair{grid-template-columns:1fr}details{margin:0 0 .8rem}details::after{display:none}}.row>.pair,.ev>.pair{grid-template-columns:13rem 1fr;margin:0}@media(max-width:700px){.row>.pair,.ev>.pair{grid-template-columns:1fr}}</style></head><body>
+@media(max-width:700px){.pair{grid-template-columns:1fr}details{margin:0 0 .8rem}details::after{display:none}}.row>.pair,.ev>.pair{grid-template-columns:13rem 1fr;margin:0}@media(max-width:700px){.row>.pair,.ev>.pair{grid-template-columns:1fr}}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro&family=Playfair+Display&family=Montserrat&family=Lora&family=Dancing+Script&family=Oswald&display=swap">
+<style>.mau{display:block;font-size:1.2rem;font-weight:normal;margin:.4rem 0}</style></head><body>
 <h1>Cập nhật trang</h1>
 <label>Mã truy cập GitHub (token)<input id="token" type="password"></label>
 <button id="load">Đăng nhập</button>
@@ -67,6 +68,10 @@ for(const k in P){const l=el('label',{textContent:P[k]+' '}),on=el('input',{type
 for(const[k,t,o]of[['font','Phông chữ',['','Be Vietnam Pro','Playfair Display','Montserrat','Lora','Dancing Script','Oswald'].map(f=>[f,f||'Mặc định'])],['size','Cỡ chữ',[['','Mặc định'],['15','Nhỏ'],['19','Lớn'],['22','Rất lớn']]],['frame','Loại khung',[['','Theo mục'],['single','Viền đơn'],['double','Viền đôi'],['dashed','Viền đứt'],['glow','Phát sáng'],['none','Không khung']]]]){const l=el('label',{textContent:t}),x=el('select');x.dataset.s=k;for(const[a,n]of o)x.append(new Option(n,a));x.value=v[k]||'';l.append(x);d.append(l)}
 b.append(...r.childNodes);p.append(d,b);r.append(p);return r}
 function read(r){const d=r.querySelector('details.st'),k={};d.querySelectorAll('[data-on]').forEach(x=>{if(x.checked)k[x.dataset.on]=d.querySelector(`[data-c=${x.dataset.on}]`).value});d.querySelectorAll('[data-s]').forEach(x=>{if(x.value)k[x.dataset.s]=x.value});return k}
+function preview(x){if(![...x.options].some(o=>o.value=='Lora'))return;const css=f=>f?'"'+f+'",sans-serif':'';for(const o of x.options)o.style.fontFamily=css(o.value);x.style.fontFamily=css(x.value);
+let p=x.parentElement.querySelector('.mau');if(!p){p=el('span',{className:'mau',textContent:'Mẫu: MC Duyên Dáng 123'});x.after(p)}p.style.fontFamily=css(x.value)}
+const previews=(q=document)=>q.querySelectorAll('select').forEach(preview);
+addEventListener('change',e=>{if(e.target.tagName=='SELECT')preview(e.target)});addEventListener('toggle',e=>previews(e.target),true);
 const gh=async(p,o={})=>{const r=await fetch(API+p,{...o,cache:'no-store',headers:{Authorization:'Bearer '+$('token').value.trim(),Accept:'application/vnd.github+json'}});if(!r.ok)throw Error('Lỗi '+r.status+(r.status==401?': sai hoặc hết hạn token':r.status==403||r.status==404?': token chưa đủ quyền hoặc thiếu file':''));return r.json()};
 const b64=u=>{let s='';for(const x of u)s+=String.fromCharCode(x);return btoa(s)};
 $('load').onclick=async()=>{try{say('Đang tải...');const f=await gh('content.json');sha=f.sha;
@@ -74,7 +79,7 @@ const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.repla
 for(const k in T)$(k).value=c[k];for(const k in L)$(k).replaceChildren(...(c[k]||[]).map(x=>row(k,x)));for(const k in C)$('c_'+k).value=(c.colors||{})[k]||C[k][1];evList.replaceChildren(...(c.events||(c.show||[]).map(l=>{const[t,i]=l.split('|').map(x=>x.trim());return{title:t,images:i?[i]:[]}})).map(ev));story.value=c.story||'';
 for(const s in SEC){const k=(c.styles||{})[s]||{};for(const p in P){$(`on_${s}_${p}`).checked=!!k[p];if(k[p])$(`st_${s}_${p}`).value=k[p]}for(const p of['font','size','frame'])$(`st_${s}_${p}`).value=k[p]||''}
 for(const k in L)if(k!='bgs')[...$(k).children].forEach((r,i)=>wrap(r,((c.itemStyles||{})[k]||[])[i]||{}));
-$('form').hidden=false;say('')}catch(e){say(e.message)}};
+previews();$('form').hidden=false;say('')}catch(e){say(e.message)}};
 $('save').onclick=async()=>{try{say('Đang lưu...');const c={};for(const k in T)c[k]=$(k).value.trim();
 for(const k in L)c[k]=[...$(k).children].map(r=>{const a=r.querySelector('.a').value.trim(),v=[...r.querySelectorAll('.b')].map(b=>b.value.trim()).filter(x=>x);const u=r.querySelector('.u');if(u){const t=u.value.trim();return a||t?[a,t,r.querySelector('.g').value.trim()].join(' | '):''}return[a,...v].join(v.length?' | ':'')}).filter(x=>x);
 c.colors={};for(const k in C)c.colors[k]=$('c_'+k).value;

@@ -1,14 +1,9 @@
 {
- "name": "MC Bùi Hải Dương",
+ "name": "MC Nhập tên bất kì",
  "slogan": "Duyên dáng trên sân khấu, chủ động trong mọi tình huống",
  "intro": "Đoạn giới thiệu ngắn về bạn.",
  "bgs": [
   " | 1798521110695.mp4"
- ],
- "show": [
-  "Ảnh khai trương",
-  "Ảnh workshop",
-  "Ảnh year end party"
  ],
  "tv": [
   "Ảnh chương trình 1",
@@ -17,12 +12,6 @@
  "videos": [
   "Video 1: dẫn đại nhạc hội | https://www.youtube.com/watch?v=0HWMaUHk3d4&list=RD0HWMaUHk3d4&start_radio=1 | Sự kiện",
   "Video 2: dẫn workshop |  | Sự kiện"
- ],
- "work": [
-  "Giảng dạy MC nhí",
-  "Mentor cuộc thi",
-  "Lồng tiếng",
-  "VJ"
  ],
  "partners": [
   "Logo đối tác 1",
@@ -36,5 +25,84 @@
   "bg": "#880707",
   "gold": "#f0bd55",
   "ink": "#fbeedc"
- }
+ },
+ "events": [
+  {
+   "style": {},
+   "title": "Ảnh khai trương",
+   "desc": "bfuvidlwsghklnvkls;hngk;dshnbvl;dhfs",
+   "images": []
+  },
+  {
+   "style": {},
+   "title": "Ảnh workshop",
+   "desc": "sdjilhgkjlvndkjlndjslNBjdklsn",
+   "images": []
+  },
+  {
+   "style": {},
+   "title": "Ảnh year end party",
+   "desc": "",
+   "images": []
+  }
+ ],
+ "story": "",
+ "styles": {
+  "show": {},
+  "tv": {},
+  "video": {},
+  "work": {},
+  "partners": {},
+  "contact": {
+   "frame": "glow"
+  }
+ },
+ "itemStyles": {
+  "tv": [
+   {},
+   {}
+  ],
+  "videos": [
+   {},
+   {}
+  ],
+  "partners": [
+   {},
+   {}
+  ],
+  "contact": [
+   {},
+   {}
+  ]
+ },
+ "exp": [
+  {
+   "style": {},
+   "title": "Giảng dạy MC nhí",
+   "note": "",
+   "images": [],
+   "audios": []
+  },
+  {
+   "style": {},
+   "title": "Mentor cuộc thi",
+   "note": "",
+   "images": [],
+   "audios": []
+  },
+  {
+   "style": {},
+   "title": "Lồng tiếng",
+   "note": "",
+   "images": [],
+   "audios": []
+  },
+  {
+   "style": {},
+   "title": "VJ",
+   "note": "",
+   "images": [],
+   "audios": []
+  }
+ ]
 }

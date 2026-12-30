@@ -5,18 +5,12 @@
  "bgs": [
   " | 1798521110695.mp4"
  ],
- "tv": [
-  "Ảnh chương trình 1",
-  "Ảnh chương trình 2 | https://img3.thuthuatphanmem.vn/uploads/2019/10/08/hinh-anh-spider-man-ngau_105536198.jpg"
- ],
+ "tv": [],
  "videos": [
   "Video 1: dẫn đại nhạc hội | https://www.youtube.com/watch?v=0HWMaUHk3d4&list=RD0HWMaUHk3d4&start_radio=1 | Sự kiện",
   "Video 2: dẫn workshop |  | Sự kiện"
  ],
- "partners": [
-  "Logo đối tác 1",
-  "Logo đối tác 2"
- ],
+ "partners": [],
  "contact": [
   "Điện thoại: (số của bạn)",
   "Email: (email của bạn)"
@@ -61,18 +55,12 @@
   }
  },
  "itemStyles": {
-  "tv": [
-   {},
-   {}
-  ],
+  "tv": [],
   "videos": [
    {},
    {}
   ],
-  "partners": [
-   {},
-   {}
-  ],
+  "partners": [],
   "contact": [
    {},
    {}

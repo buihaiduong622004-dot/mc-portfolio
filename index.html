@@ -52,6 +52,11 @@ nav a:hover,nav a:focus-visible,nav a:active{background:var(--gold);color:var(--
 .track{animation:none;will-change:transform}.marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .lg,.ph:has(img),#vids a>div,nav a,#xtabs button,#tabs button,.grid>*{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,background-color .3s,color .3s,border-color .3s,filter .3s!important}
 section{transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .8s ease!important}section.wait{filter:blur(10px)}
+.ph:has(img):hover,.ph:has(img):active,#vids a:hover>div{transform:translateY(-4px) scale(1.02);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent),0 0 16px color-mix(in srgb,var(--gold) 70%,transparent)}
+#vids a:hover>div{transform:none}
+nav a{display:inline-block;will-change:transform;backface-visibility:hidden;transition:transform .6s cubic-bezier(.22,1,.36,1),background-color .5s ease,color .5s ease,box-shadow .6s ease!important}
+nav a:hover,nav a:focus-visible,nav a:active{transform:translateY(-3px);box-shadow:0 4px 14px color-mix(in srgb,var(--gold) 45%,transparent)}
+section{transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.5s cubic-bezier(.22,1,.36,1),filter 1.6s cubic-bezier(.4,0,.2,1)!important}section.wait{opacity:.1;transform:translateY(55px);filter:blur(16px)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Dancing+Script:wght@500;700&family=Oswald:wght@400;600&display=swap">
 <script>const ready=()=>document.documentElement.classList.remove('loading');document.documentElement.classList.add('loading');setTimeout(ready,6000)</script>

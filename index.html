@@ -47,6 +47,11 @@ section{color:var(--ink);border-radius:1.5rem}h2{font-size:2.2em}h3{font-size:1.
 nav a{padding:.35rem .9rem;border-radius:2rem;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
 nav a:hover,nav a:focus-visible,nav a:active{background:var(--gold);color:var(--deep);transform:translateY(-4px) scale(1.08);box-shadow:0 6px 18px #0008}
 #xtabs button,#tabs button{transition:transform .2s,box-shadow .2s,filter .2s}#xtabs button:hover,#tabs button:hover,#xtabs button:active,#tabs button:active{transform:translateY(-4px) scale(1.08);box-shadow:0 0 16px var(--gold);filter:brightness(1.25)}
+.ph:has(img){transition:transform .25s,box-shadow .25s}.ph:has(img):hover,.ph:has(img):active{transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 3px var(--gold),0 0 22px var(--gold);position:relative;z-index:1}
+#vids a>div{transition:transform .25s,box-shadow .25s}#vids a:hover>div{transform:scale(1.04);box-shadow:0 0 0 3px var(--gold),0 0 22px var(--gold)}
+.track{animation:none;will-change:transform}.marq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lg,.ph:has(img),#vids a>div,nav a,#xtabs button,#tabs button,.grid>*{transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s ease,background-color .3s,color .3s,border-color .3s,filter .3s!important}
+section{transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .8s ease!important}section.wait{filter:blur(10px)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Dancing+Script:wght@500;700&family=Oswald:wght@400;600&display=swap">
 <script>const ready=()=>document.documentElement.classList.remove('loading');document.documentElement.classList.add('loading');setTimeout(ready,6000)</script>
@@ -67,7 +72,7 @@ nav a:hover,nav a:focus-visible,nav a:active{background:var(--gold);color:var(--
 <section id="partners"><h2>Đối tác</h2><div class="grid"><div class="ph">Logo đối tác 1</div><div class="ph">Logo đối tác 2</div><div class="ph">Logo đối tác 3</div></div></section>
 <section id="contact"><h2>Liên hệ</h2><p>Điện thoại: (số của bạn)<br>Email: (email của bạn)<br>Facebook: (trang của bạn)</p></section>
 <script>
-addEventListener('pointermove',e=>{const s=document.getElementById('light').style;s.setProperty('--x',e.clientX+'px');s.setProperty('--y',e.clientY+'px')});
+let tx=innerWidth/2,ty=innerHeight/4,lx=tx,ly=ty,run=false;const glow=()=>{lx+=(tx-lx)*.12;ly+=(ty-ly)*.12;const s=document.getElementById('light').style;s.setProperty('--x',lx+'px');s.setProperty('--y',ly+'px');run=Math.abs(tx-lx)+Math.abs(ty-ly)>.5;if(run)requestAnimationFrame(glow)};addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;if(!run){run=true;requestAnimationFrame(glow)}});
 const $=q=>document.querySelector(q),el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
 const split=l=>{const[a,b]=l.split('|');return[a.trim(),(b||'').trim()]};
 function pics(q,a){$(q).replaceChildren(...a.map(l=>{const[t,src]=split(l),d=el('div',src?'':t);d.className='ph';if(src){const m=el('img');m.src=src;m.alt=t;m.style.cssText='width:100%;height:100%;object-fit:cover';d.style.padding=0;d.append(m)}return d}))}
@@ -78,7 +83,9 @@ function items(c){const all=c.itemStyles||{},p=$('#contact p');p.replaceChildren
 for(const[k,q]of[['tv','#tv .grid'],['partners','#partners .grid'],['contact','#contact p']])[...$(q).children].forEach((e,i)=>paint(e,(all[k]||[])[i]))}
 function marquee(){const g=$('#partners .grid');if(!g||!g.children.length)return;const list=[...g.children];list.forEach(e=>{e.classList.remove('ph');e.classList.add('lg')});
 const track=el('div');track.className='track';let set=[...list];while(set.length<8)set.push(...list.map(e=>e.cloneNode(true)));
-track.append(...set,...set.map(e=>{const k=e.cloneNode(true);k.setAttribute('aria-hidden','true');return k}));track.style.animationDuration=set.length*3+'s';g.className='marq';g.removeAttribute('style');g.replaceChildren(track)}
+track.append(...set,...set.map(e=>{const k=e.cloneNode(true);k.setAttribute('aria-hidden','true');return k}));g.className='marq';g.removeAttribute('style');g.replaceChildren(track);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let x=0,v=0,last=performance.now(),stop=false;g.onpointerenter=()=>stop=true;g.onpointerleave=g.onpointercancel=()=>stop=false;
+const step=now=>{const dt=Math.min(now-last,50)/1000;last=now;v+=((stop?0:55)-v)*(1-Math.exp(-dt*5));const half=track.scrollWidth/2;if(half)x=(x+v*dt)%half;track.style.transform='translate3d('+-x+'px,0,0)';requestAnimationFrame(step)};requestAnimationFrame(step)}
 function experience(c){const all=c.exp||(c.work||[]).map(l=>({title:l.split('|')[0].trim()})),frame=((c.styles||{}).work||{}).frame;
 const open=n=>{$('#xtabs').replaceChildren(...['Tất cả',...all.map(v=>v.title)].map((t,i)=>{const k=el('button',t);k.style.cssText='margin:0 .5rem .8rem 0'+(i-1==n?'':';background:var(--deep);color:var(--ink)');k.setAttribute('aria-pressed',i-1==n);k.onclick=()=>open(i-1);return k}));
 $('#xp').replaceChildren(...all.filter((v,i)=>n<0||i==n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';b.append(el('h3',v.title),g);

@@ -45,7 +45,7 @@
   "partners": {},
   "contact": {
    "font": "Playfair Display",
-   "frame": "dashed"
+   "frame": "single"
   }
  },
  "itemStyles": {

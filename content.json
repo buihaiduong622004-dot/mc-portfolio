@@ -34,12 +34,6 @@
    "title": "Ảnh workshop",
    "desc": "sdjilhgkjlvndkjlndjslNBjdklsn",
    "images": []
-  },
-  {
-   "style": {},
-   "title": "Ảnh year end party",
-   "desc": "",
-   "images": []
   }
  ],
  "story": "",
@@ -69,14 +63,7 @@
  "exp": [
   {
    "style": {},
-   "title": "Giảng dạy MC nhí",
-   "note": "",
-   "images": [],
-   "audios": []
-  },
-  {
-   "style": {},
-   "title": "Mentor cuộc thi",
+   "title": "",
    "note": "",
    "images": [],
    "audios": []
@@ -87,13 +74,50 @@
    "note": "",
    "images": [],
    "audios": []
+  }
+ ],
+ "layout": [
+  {
+   "id": "show",
+   "name": "Hình ảnh sự kiện",
+   "hidden": false,
+   "align": "",
+   "cols": ""
   },
   {
-   "style": {},
-   "title": "VJ",
-   "note": "",
-   "images": [],
-   "audios": []
+   "id": "tv",
+   "name": "Truyền hình",
+   "hidden": true,
+   "align": "",
+   "cols": ""
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "hidden": false,
+   "align": "",
+   "cols": ""
+  },
+  {
+   "id": "work",
+   "name": "Kỹ năng và kinh nghiệm khác",
+   "hidden": false,
+   "align": "",
+   "cols": ""
+  },
+  {
+   "id": "partners",
+   "name": "Đối tác",
+   "hidden": true,
+   "align": "",
+   "cols": ""
+  },
+  {
+   "id": "contact",
+   "name": "Liên hệ",
+   "hidden": false,
+   "align": "",
+   "cols": ""
   }
  ]
 }

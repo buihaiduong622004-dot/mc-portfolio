@@ -60,6 +60,7 @@ section{transition:opacity 1.5s cubic-bezier(.33,0,.2,1),transform 1.5s cubic-be
 nav a,nav a:hover,nav a:focus-visible,nav a:active{background:none!important;box-shadow:none!important;color:var(--ink)}
 nav a{transition:transform .7s cubic-bezier(.22,1,.36,1),text-shadow .7s ease,color .5s ease!important}
 nav a:hover,nav a:focus-visible,nav a:active{color:var(--gold);transform:translateY(-4px);text-shadow:0 6px 8px #000a,0 0 10px color-mix(in srgb,var(--gold) 45%,transparent)}
+.box .grid,#vids{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))!important}@media(max-width:600px){.box .grid,#vids{grid-template-columns:1fr!important}}section[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto&family=Open+Sans&family=Nunito&family=Quicksand&family=Raleway&family=Josefin+Sans&family=Comfortaa&family=Anton&family=Merriweather&family=EB+Garamond&family=Cormorant+Garamond&family=Pacifico&family=Lobster&family=Great+Vibes&family=Charm&family=Sriracha&family=Patrick+Hand&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lora:wght@400;700&family=Dancing+Script:wght@500;700&family=Oswald:wght@400;600&display=swap">
@@ -101,14 +102,28 @@ $('#xp').replaceChildren(...all.filter((v,i)=>n<0||i==n).map(v=>{const b=el('div
 g.append(...(v.images||[]).map(src=>{const d=el('div'),m=el('img');d.className='ph';d.style.padding=0;m.src=src;m.alt=v.title;m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);return d}));
 (v.audios||[]).forEach(a=>{const d=el('div'),p=el('audio');d.style.marginTop='1rem';p.controls=true;p.preload='metadata';p.src=a.url;p.style.width='100%';d.append(el('strong',a.name||'Ghi âm'),p);b.append(d)});
 if(v.note)b.append(el('p',v.note));paint(b,v.style);if(frame&&!/ f-/.test(' '+b.className))b.classList.add('f-'+frame);return b}))};open(-1)}
+function custom(e,all){const x=el('section'),wrapBox=el('div'),more=el('button','Xem thêm'),less=el('button','Ẩn bớt'),frame=((all||{})[e.id]||{}).frame;x.id=e.id;x.append(el('h2',e.name),wrapBox,more,less);let n=5;
+const link=l=>{const[t,u]=l.includes('|')?split(l):['',l.trim()];return{t,u}},safe=u=>/^(https?:\/\/|\d+\.\w+$)/i.test(u);
+const draw=()=>{const items=e.items||[];wrapBox.replaceChildren(...items.slice(0,n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';if(v.title)b.append(el('h3',v.title));b.append(g);
+for(const src of v.images||[]){const d=el('div'),m=el('img');d.className='ph';d.style.padding=0;m.src=src;m.alt=v.title||'';m.loading='lazy';m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);g.append(d)}
+for(const l of v.videos||[]){const{t,u}=link(l);if(!safe(u))continue;const id=(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/)||[])[1],a=el('a',id?'':t||'Xem video');a.href=u;a.target='_blank';a.rel='noopener';if(id){const m=el('img');m.src='https://img.youtube.com/vi/'+id+'/hqdefault.jpg';m.alt=t||'Video';m.style.cssText='width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:.8rem';a.append(m,el('div','▶ '+(t||'Xem video')))}g.append(a)}
+for(const l of v.audios||[]){const{t,u}=link(l);if(!safe(u))continue;const d=el('div'),p=el('audio');d.style.marginTop='1rem';p.controls=true;p.preload='metadata';p.src=u;p.style.width='100%';d.append(el('strong',t||'Ghi âm'),p);b.append(d)}
+if(v.desc)b.append(el('p',v.desc));for(const l of v.links||[]){const{t,u}=link(l);if(!safe(u))continue;const a=el('a',t||u);a.href=u;a.target='_blank';a.rel='noopener';a.style.marginRight='1rem';b.append(a)}
+paint(b,v.style);if(frame&&!/ f-/.test(' '+b.className))b.classList.add('f-'+frame);return b}));more.hidden=n>=items.length;less.hidden=n<=5};
+more.onclick=()=>{n+=5;draw()};less.onclick=()=>{n=5;draw();x.scrollIntoView()};draw();return x}
+function layout(c){if(!c.layout)return;const nav=$('nav'),end=$('#zoom');nav.replaceChildren();
+for(const e of c.layout){let x=$('#'+e.id);if(!x&&e.custom){x=custom(e,c.styles);end.before(x);styles(c.styles||{},[e.id])}if(!x)continue;x.hidden=!!e.hidden;end.before(x);
+const h=x.querySelector('h2');if(e.name)h.textContent=e.name;h.style.textAlign=e.align||'';if(e.cols)x.style.setProperty('--cols',e.cols);
+if(!e.hidden){const a=el('a',h.textContent);a.href='#'+e.id;nav.append(a)}}
+dispatchEvent(new Event('scroll'))}
 function events(c){const all=c.events||(c.show||[]).map(l=>{const[t,i]=split(l);return{title:t,images:i?[i]:[]}}),wrap=el('div'),more=el('button','Xem thêm'),less=el('button','Ẩn bớt');let n=5;
 const draw=()=>{wrap.replaceChildren(...all.slice(0,n).map(v=>{const b=el('div'),g=el('div');b.className='box';g.className='grid';b.append(el('h3',v.title),g);
 g.append(...(v.images||[]).map(src=>{const d=el('div'),m=el('img');d.className='ph';d.style.cssText='padding:0;border-radius:1rem;overflow:hidden';m.src=src;m.alt=v.title;m.loading='lazy';m.style.cssText='width:100%;height:100%;object-fit:cover';d.append(m);return d}));
 if(v.desc)b.append(el('p',v.desc));paint(b,v.style);return b}));more.hidden=n>=all.length;less.hidden=n<=5};
 more.onclick=()=>{n+=5;draw()};less.onclick=()=>{n=5;draw();$('#show').scrollIntoView()};less.style.marginLeft='.6rem';draw();
 const h=$('#show h2');$('#show').replaceChildren(h,wrap,more,less);if(c.story){const b=el('div');b.className='box story';b.style.marginTop='1.5rem';b.append(el('p',c.story));$('#show').append(b)}}
-function styles(all){for(const id of['show','tv','video','work','partners','contact']){const x=$('#'+id),k=all[id]||{};
-if(id!='show'&&id!='work'){const b=el('div');b.className='box';b.append(...[...x.children].filter(e=>e.tagName!='H2'));x.append(b)}
+function styles(all,ids=['show','tv','video','work','partners','contact']){for(const id of ids){const x=$('#'+id),k=all[id]||{};
+if(id!='show'&&id!='work'&&!/^m\d/.test(id)){const b=el('div');b.className='box';b.append(...[...x.children].filter(e=>e.tagName!='H2'));x.append(b)}
 if(k.frame)x.querySelectorAll('.box').forEach(b=>{if(!/ f-/.test(' '+b.className))b.classList.add('f-'+k.frame)});
 const set=(p,v)=>v&&x.style.setProperty(p,v);set('--ink',k.ink);set('--gold',k.title);set('--line',k.line);set('--deep',k.box);set('background',k.bg);if(k.size)x.style.fontSize=k.size+'px';
 if(k.font){x.style.fontFamily='"'+k.font+'",sans-serif';x.classList.add('ff')}
@@ -129,7 +144,7 @@ $('h1').textContent=document.title=c.name;$('.tag').textContent=c.slogan;$('.tag
 events(c);pics('#tv .grid',c.tv);pics('#partners .grid',c.partners);
 experience(c);
 const p=$('#contact p');p.style.whiteSpace='pre-line';p.textContent=c.contact.join('\n');
-videos(c.videos,(c.itemStyles||{}).videos);styles(c.styles||{});items(c);marquee();const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
+videos(c.videos,(c.itemStyles||{}).videos);styles(c.styles||{});items(c);marquee();layout(c);const k=c.colors;if(k){const r=document.documentElement.style;r.setProperty('--bg',k.bg);r.setProperty('--gold',k.gold);r.setProperty('--ink',k.ink);r.setProperty('--deep','color-mix(in srgb,'+k.bg+',#000 40%)')}}).catch(()=>{});
 </script>
 <dialog id="zoom" aria-label="Xem ảnh"><div id="pan"><img alt="" draggable="false"></div><div id="bar"><button data-a="prev">Trước</button><button data-a="out" aria-label="Thu nhỏ">−</button><button data-a="in" aria-label="Phóng to">+</button><button data-a="next">Sau</button><button data-a="close">Đóng</button></div></dialog>
 <script>
@@ -149,7 +164,7 @@ img.onpointerup=img.onpointercancel=()=>drag=null;
 z.onkeydown=e=>{if(e.key=='ArrowLeft')move(-1);if(e.key=='ArrowRight')move(1)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!calm){const all=[...document.querySelectorAll('section')];all.forEach(x=>x.classList.add('wait'));
-const check=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;all.forEach(x=>{const{top,bottom}=x.getBoundingClientRect(),h=innerHeight;if(bottom<0||top>h)x.classList.add('wait');else if((top<h*.75&&bottom>h*.25)||end)x.classList.remove('wait')})};
+const check=()=>{const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;document.querySelectorAll('section').forEach(x=>{const{top,bottom}=x.getBoundingClientRect(),h=innerHeight;if(bottom<0||top>h)x.classList.add('wait');else if((top<h*.75&&bottom>h*.25)||end)x.classList.remove('wait')})};
 addEventListener('scroll',check,{passive:true});addEventListener('resize',check);addEventListener('load',check);setTimeout(check,400)}
 const make=(t,p)=>Object.assign(document.createElement(t),p);
 fetch('content.json',{cache:'no-store'}).then(r=>r.json()).then(c=>{const h=document.querySelector('header'),a=(c.bgs||[]).map(l=>(l.split('|')[1]||'').trim()).filter(Boolean).map(u=>{const d=make('div',{className:'slide'}),id=(u.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/)||[])[1];
